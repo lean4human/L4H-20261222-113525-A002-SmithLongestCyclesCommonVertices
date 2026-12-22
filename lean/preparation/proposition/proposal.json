@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "any two cummerbunds in a $k$-connected graph, $k \\ge 2$, have at least $k$ common vertices",
+      "id": "source-claim",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (u v : V) (C₁ : G.Walk u u) (C₂ : G.Walk v v),\n      ZhanLongest.IsCummerbund C₁ → ZhanLongest.IsCummerbund C₂ →\n      k ≤ (C₁.support.toFinset ∩ C₂.support.toFinset).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f11caa72089f96848498a56b7deffc3974de1499",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the conjecture for every connectivity at least two, with local definitions of vertex connectivity and of longest cycles.",
+      "credit": "Attributed to Scott Smith and recorded by Martin Grötschel in 1984. Restated by Xingzhi Zhan in arXiv preprint 2612.14683, version 1.",
+      "motivation": "Do two longest cycles in a highly connected graph always overlap in at least as many vertices as the connectivity?",
+      "statement": "For every integer $k\\ge 2$, any two longest cycles in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "title": "Smith’s conjecture on common vertices of two longest cycles"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个不小于二的连通度陈述该猜想，并在文件中局部定义点连通性与最长圈。",
+      "credit": "该猜想归于斯科特·史密斯，由马丁·格勒切尔于一九八四年记录，詹兴致在 arXiv 预印本 2612.14683 第一版中重述。",
+      "motivation": "在高连通图中，两条最长圈的公共顶点数是否总不少于连通度？",
+      "statement": "对每个整数 $k\\ge 2$，有限简单 $k$ 连通图中任意两条最长圈至少有 $k$ 个公共顶点。",
+      "title": "史密斯关于两条最长圈公共顶点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-113525-A002-SmithLongestCyclesCommonVertices",
+  "review_scope": {
+    "boundary_cases": "For connectivity two the claim asks for two common vertices. A cycle walk returns to its start, and its support lists the start twice, so the finset removes the repetition. Cycles in a simple graph have length at least three.",
+    "correspondence": {
+      "conclusion": "For every integer $k\\ge 2$, any two longest cycles in a finite simple $k$-connected graph have at least $k$ common vertices.",
+      "correspondence": "The two cycles may start at different vertices and may coincide. Each is maximal among all cycle walks of the graph. The count is the size of the intersection of their vertex sets.",
+      "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+      "hypotheses": "The graph is any finite simple graph on a type with decidable equality, and the connectivity parameter is at least two.",
+      "reviewer": "site-review-TeBiYDamgvRHI2rkLslVVJ1iW03fBX8KBvH5pNTvKiw",
+      "scope": "The full conjecture for all connectivities at least two. The cases up to seven and linear lower bounds are recorded as background references.",
+      "source_statement": "A conjecture attributed to Scott Smith and recorded by Grötschel [1, Conjecture 5.2] asserts that any two cummerbunds in a $k$-connected graph, $k \\ge 2$, have at least $k$ common vertices."
+    },
+    "dependencies": "Uses Mathlib simple graphs, walks, paths, cycles, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+    "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+    "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and contains a Hamiltonian cycle, which is a longest cycle. Every finite graph with a cycle has a longest cycle.",
+    "preparer": "site-publication-f11caa72089f96848498a56b7deffc3974de1499",
+    "reviewer": "site-review-TeBiYDamgvRHI2rkLslVVJ1iW03fBX8KBvH5pNTvKiw",
+    "source_sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
+    "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Smith"
+    ],
+    "locator": "Section 1, conjecture attributed to Scott Smith, page 1",
+    "path": "README.md",
+    "prior_credit": "Martin Grötschel recorded the conjecture, attributed to Scott Smith, as Conjecture 5.2 of On intersections of longest cycles (1984). Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Ma, Ning and Zhao proved a linear lower bound in arXiv preprint 2609.20724.",
+    "revision": "f11caa72089f96848498a56b7deffc3974de1499",
+    "sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6"
+  },
+  "source_digest": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
+  "sources": {
+    "README.md": {
+      "sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- A finite simple graph is `k`-connected when it has more than `k` vertices and stays\nconnected after deleting any set of fewer than `k` vertices. -/\ndef ZhanLongest.IsKConnected {V : Type} [Fintype V] (G : SimpleGraph V) (k : ℕ) : Prop :=\n  k < Fintype.card V ∧ ∀ S : Finset V, S.card < k → (G.induce ((↑S : Set V)ᶜ)).Connected\n\n/-- A detour is a path whose length is maximum among all paths of the graph. -/\ndef ZhanLongest.IsDetour {V : Type} {G : SimpleGraph V} {a b : V} (P : G.Walk a b) : Prop :=\n  P.IsPath ∧ ∀ (c d : V) (Q : G.Walk c d), Q.IsPath → Q.length ≤ P.length\n\n/-- A cummerbund is a cycle whose length is maximum among all cycles of the graph. -/\ndef ZhanLongest.IsCummerbund {V : Type} {G : SimpleGraph V} {v : V} (C : G.Walk v v) : Prop :=\n  C.IsCycle ∧ ∀ (u : V) (D : G.Walk u u), D.IsCycle → D.length ≤ C.length\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    2 ≤ k → ZhanLongest.IsKConnected G k →\n    ∀ (u v : V) (C₁ : G.Walk u u) (C₂ : G.Walk v v),\n      ZhanLongest.IsCummerbund C₁ → ZhanLongest.IsCummerbund C₂ →\n      k ≤ (C₁.support.toFinset ∩ C₂.support.toFinset).card\n",
+    "state": "preparing",
+    "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c"
+  },
+  "target_id": "proposition"
+}
