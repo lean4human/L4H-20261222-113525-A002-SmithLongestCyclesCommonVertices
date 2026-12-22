@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c",
-      "source": {
-        "revision": "f11caa72089f96848498a56b7deffc3974de1499",
-        "path": "README.md",
-        "sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
-        "authors": [
-          "Scott Smith"
-        ],
-        "locator": "Section 1, conjecture attributed to Scott Smith, page 1",
-        "prior_credit": "Martin Grötschel recorded the conjecture, attributed to Scott Smith, as Conjecture 5.2 of On intersections of longest cycles (1984). Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Ma, Ning and Zhao proved a linear lower bound in arXiv preprint 2609.20724."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, any two longest cycles in a finite simple $k$-connected graph have at least $k$ common vertices.",
@@ -35,7 +23,43 @@
           "title": "史密斯关于两条最长圈公共顶点的猜想",
           "value": "史密斯猜想是詹兴致混合猜想在圈情形的对应命题。按古铁雷斯与瓦尔基的观察，它蕴含希普兴关于最长路的猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For connectivity two the claim asks for two common vertices. A cycle walk returns to its start, and its support lists the start twice, so the finset removes the repetition. Cycles in a simple graph have length at least three.",
+        "correspondence": {
+          "conclusion": "For every integer $k\\ge 2$, any two longest cycles in a finite simple $k$-connected graph have at least $k$ common vertices.",
+          "correspondence": "The two cycles may start at different vertices and may coincide. Each is maximal among all cycle walks of the graph. The count is the size of the intersection of their vertex sets.",
+          "definitions": "ZhanLongest.IsKConnected requires more than k vertices and connectivity of the subgraph induced on the complement of every vertex set of size below k. ZhanLongest.IsDetour is a path walk whose length bounds the length of every path walk of the graph, and ZhanLongest.IsCummerbund is a cycle walk whose length bounds the length of every cycle walk. Common vertices are the intersection of the two support finsets.",
+          "hypotheses": "The graph is any finite simple graph on a type with decidable equality, and the connectivity parameter is at least two.",
+          "reviewer": "site-review-TeBiYDamgvRHI2rkLslVVJ1iW03fBX8KBvH5pNTvKiw",
+          "scope": "The full conjecture for all connectivities at least two. The cases up to seven and linear lower bounds are recorded as background references.",
+          "source_statement": "A conjecture attributed to Scott Smith and recorded by Grötschel [1, Conjecture 5.2] asserts that any two cummerbunds in a $k$-connected graph, $k \\ge 2$, have at least $k$ common vertices."
+        },
+        "dependencies": "Uses Mathlib simple graphs, walks, paths, cycles, induced subgraphs and connectivity. Vertex connectivity is defined locally.",
+        "domains": "Graphs are finite and simple. A graph is $k$-connected when it has more than $k$ vertices and deleting any set of fewer than $k$ vertices leaves a connected graph. A detour is a path whose length is maximum among all paths of the graph, and a cummerbund is a cycle whose length is maximum among all cycles of the graph. Common vertices are counted once each.",
+        "evidence": {
+          "audit_sha256": "f018fc8aeb2a12a99ac443b2835f5e16a65ece11544de37078050d23d7f5a136",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e400403627b6c7acb6122c656e43d676679e11d9232bf8f60408f343ab34bd2d"
+        },
+        "nonvacuity": "The complete graph on $k+1$ vertices is $k$-connected and contains a Hamiltonian cycle, which is a longest cycle. Every finite graph with a cycle has a longest cycle.",
+        "preparer": "site-publication-f11caa72089f96848498a56b7deffc3974de1499",
+        "reviewer": "site-review-TeBiYDamgvRHI2rkLslVVJ1iW03fBX8KBvH5pNTvKiw",
+        "source_sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
+        "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c"
+      },
+      "source": {
+        "authors": [
+          "Scott Smith"
+        ],
+        "locator": "Section 1, conjecture attributed to Scott Smith, page 1",
+        "path": "README.md",
+        "prior_credit": "Martin Grötschel recorded the conjecture, attributed to Scott Smith, as Conjecture 5.2 of On intersections of longest cycles (1984). Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Ma, Ning and Zhao proved a linear lower bound in arXiv preprint 2609.20724.",
+        "revision": "f11caa72089f96848498a56b7deffc3974de1499",
+        "sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6"
+      },
+      "state": "ready",
+      "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c"
     }
   }
 }

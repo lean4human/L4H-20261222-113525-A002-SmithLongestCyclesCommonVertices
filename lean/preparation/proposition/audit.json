@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k equal to two the triangle has all three vertices on any longest cycle.",
+      "clause": "source-claim",
+      "conclusion": "Conversion of the two support lists to finite sets counts distinct common vertices and the lower bound is k.",
+      "definitions": "A maximal length comparison against every simple walk of the specified kind selects the longest cycles.",
+      "dependencies": "The induced complement models vertex deletion. SimpleGraph walk supports include the endpoints.",
+      "hypotheses": "Deleting any set of fewer than k vertices preserves connectedness and the order exceeds k.",
+      "nonvacuity": "Complete graphs on k plus one vertices have spanning cycles and survive all prescribed deletions.",
+      "quantifiers": "Both longest cycles vary independently over each finite simple graph and every integer k at least two.",
+      "scope_and_credit": "Page one attributes this conjecture to Smith as recorded by Grötschel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e400403627b6c7acb6122c656e43d676679e11d9232bf8f60408f343ab34bd2d",
+  "repository": "lean4human/L4H-20261222-113525-A002-SmithLongestCyclesCommonVertices",
+  "reviewer_operation": "site-review-TeBiYDamgvRHI2rkLslVVJ1iW03fBX8KBvH5pNTvKiw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both longest cycles vary independently over each finite simple graph and every integer k at least two. Deleting any set of fewer than k vertices preserves connectedness and the order exceeds k. A maximal length comparison against every simple walk of the specified kind selects the longest cycles. Conversion of the two support lists to finite sets counts distinct common vertices and the lower bound is k.",
+  "source_digest": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
+  "target_id": "proposition"
+}
