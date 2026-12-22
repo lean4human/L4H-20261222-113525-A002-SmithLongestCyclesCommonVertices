@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-113525-A002-SmithLongestCyclesCommonVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "835caaed6a54b333ca5f91dba705c6ded73c7f5ec9ded9dc49ab97c15319c00c",
+      "source": {
+        "revision": "f11caa72089f96848498a56b7deffc3974de1499",
+        "path": "README.md",
+        "sha256": "15b3010bc1055014f7603a910cede5a1f3182d9bf69f428e35af7254cad9dfa6",
+        "authors": [
+          "Scott Smith"
+        ],
+        "locator": "Section 1, conjecture attributed to Scott Smith, page 1",
+        "prior_credit": "Martin Grötschel recorded the conjecture, attributed to Scott Smith, as Conjecture 5.2 of On intersections of longest cycles (1984). Xingzhi Zhan restates it in Section 1 of arXiv preprint 2612.14683, version 1. Ma, Ning and Zhao proved a linear lower bound in arXiv preprint 2609.20724."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, any two longest cycles in a finite simple $k$-connected graph have at least $k$ common vertices.",
+          "title": "Smith’s conjecture on common vertices of two longest cycles",
+          "value": "Smith’s conjecture is the cycle counterpart of Zhan’s mixed conjecture. By an observation of Gutiérrez and Valqui it implies Hippchen’s conjecture on longest paths."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，有限简单 $k$ 连通图中任意两条最长圈至少有 $k$ 个公共顶点。",
+          "title": "史密斯关于两条最长圈公共顶点的猜想",
+          "value": "史密斯猜想是詹兴致混合猜想在圈情形的对应命题。按古铁雷斯与瓦尔基的观察，它蕴含希普兴关于最长路的猜想。"
+        }
+      }
+    }
+  }
 }
